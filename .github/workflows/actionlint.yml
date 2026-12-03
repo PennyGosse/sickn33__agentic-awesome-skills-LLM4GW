@@ -16,10 +16,13 @@ permissions:
 
 jobs:
   actionlint:
+    name: Workflow Static Check (actionlint)
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
 
-      - name: Run actionlint
-        run: npm run lint:workflows
+      - name: Run workflow check script
+        run: bash ./scripts/check-workflows.sh
